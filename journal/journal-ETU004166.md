@@ -9,10 +9,11 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée         | Hash du commit  | Jeu d'essai vérifié                                                                                       | Remarque                                                               |
 | --- | ------------- | ------ | ------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 1   | 18/12 (heure) | 1      | Validation des dates (R1) | (à compléter) | 30 février, `2027-2-5`, départ = arrivée, arrivée passée : refus ; arrivée le jour même : accepté | Format strict `AAAA-MM-JJ` via `Dates::lire`, testé avec `curl` |
-| 2   | 18/12 (heure) | 1      | Capacité et bungalow inexistant (R3) | (à compléter) | Ylang 2/1 et Vanille 2/5 : refus capacité ; bungalow 99 : refus ; enfants négatifs : refus | `intdiv(enfants+1,2)` pour l'arrondi supérieur |
-| 3   | 18/12 (heure) | 1      | Durée maximale et adulte (R4) | (à compléter) | 31 nuits : refus ; 0 adulte : refus ; cumul des refus avec capacité | Utilisation de `Dates::nuits` pour compter les nuits |
-| 3   |               |        |                           |                 |                                                                                                             |                                                                        |
+| 1   | 18/12 (11h55) | 1      | Validation des dates (R1) | (à compléter) | 30 février, `2027-2-5`, départ = arrivée, arrivée passée : refus ; arrivée le jour même : accepté | Format strict `AAAA-MM-JJ` via `Dates::lire`, testé avec `curl` |
+| 2   | 18/12 (12h05) | 1      | Capacité et bungalow inexistant (R3) | (à compléter) | Ylang 2/1 et Vanille 2/5 : refus capacité ; bungalow 99 : refus ; enfants négatifs : refus | `intdiv(enfants+1,2)` pour l'arrondi supérieur |
+| 3   | 18/12 (12h05) | 1      | Durée maximale et adulte (R4) | (à compléter) | 31 nuits : refus ; 0 adulte : refus ; cumul des refus avec capacité | Utilisation de `Dates::nuits` pour compter les nuits |
+| 4   | 18/12 (13h29) | 2      | Saison de chaque nuit (R5) | (à compléter) | 19 cas de bornes (14/07, 15/07, 15/09, 16/09, 05/01, 06/01, 15/12…) : tous conformes | Comparaison en (mois, jour) : la haute saison 15/12→05/01 enjambe l'année |
+| 5   |               |        |                           |                 |                                                                                                             |                                                                        |
 
 ## Relectures croisées
 
