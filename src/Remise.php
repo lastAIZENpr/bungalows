@@ -45,4 +45,34 @@ class Remise
         }
         return 'remise fidélité 0%';
     }
+
+    public function remiseapplicable(string $email, string $arrivee, string $depart, string $jour): string
+    {
+        $remiseSejour = $this->remise($arrivee, $depart);
+        $remiseFidelite = $this->fidelityremise($email, $arrivee, $depart, $jour);
+
+        $pctSejour = $this->extrairePourcentage($remiseSejour);
+        $pctFidelite = $this->extrairePourcentage($remiseFidelite);
+
+        if ($pctSejour === 0 && $pctFidelite === 0) {
+            return 'remise 0%';
+        }
+
+        // Égalité -> remise longue durée (séjour) retenue
+        if ($pctSejour >= $pctFidelite) {
+            return "remise {$pctSejour}%";
+        }
+
+        return "remise fidélité {$pctFidelite}%";
+    }
+
+    private function extrairePourcentage(string $libelle): int
+    {
+        if (preg_match('/(\d+)\s*%/', $libelle, $matches)) {
+            return (int) $matches[1];
+        }
+
+        return 0;
+    }
+
 }
