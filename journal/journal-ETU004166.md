@@ -32,6 +32,6 @@
 
 | Niveau | Étiquette Git | Hash |
 | ------ | -------------- | ---- |
-| 1      | `niveau-1`   |      |
-| 2      | `niveau-2`   |      |
-| 3      | `niveau-3`   |      |
+| 1      | `niveau-1`   | `f344f6d` |
+| 2      | `niveau-2`   | `e5dc0b3` |
+| 3      | `niveau-3`   | `d9c7c7b` |
