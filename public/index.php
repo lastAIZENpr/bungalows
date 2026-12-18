@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Reservation;
+use Bungalows\Remise;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -57,7 +58,8 @@ function traiterdevis():void
 {
     $data = demande();
     $resamodel = new Reservation();
-    $remise = $resamodel->remise($data['depart'], $data['arrivee']);
+    $remisemodel = new Remise();
+    $remise = $remisemodel->remise($data['depart'], $data['arrivee']);
     $dispo = $resamodel->isdisponible($data['arrivee'], $data['depart'], $data['id_bungalow']);
     if (!$dispo) {
         Flight::json(['erreur' => 'Bungalow indisponible sur ces dates.'], 409);
