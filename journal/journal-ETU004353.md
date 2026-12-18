@@ -24,7 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 13h30 | 2 | Remise fidelity(R9) | `184d99a` | | oubli de la verification de statut |
 | 6 | 18/12 14h10 | 2 | Remise fidelity(R9)| `a265e45` | test de reservation en date de haute saison | |
 | 7 | 18/12 14h18 | 2 | Remise accumule(R10) | `45920e1` | faly@exemple.mg, B3/ séjour éligible à 15 %/ remise 15% (pas de cumul avec 8 %) | |
-
+| 8 | 18/12 14h33 | 2 | Calcul des arrondis(R10) | `2561048` | Calcul sur calculatrice | |
 
 ## Relectures croisées
 
