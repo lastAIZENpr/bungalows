@@ -58,7 +58,7 @@ function traiterdevis():void
     $data = demande();
     $resamodel = new Reservation();
 
-    $dispo = $resamodel->isdisponible($data['arrivee'], $data['depart'], $data['id_bungalow']);
+    $dispo = $resamodel->verification($data['arrivee'], $data['depart'], $data['id_bungalow']);
     if (!$dispo) {
         Flight::json(['erreur' => 'Bungalow indisponible sur ces dates.'], 409);
         return;

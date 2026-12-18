@@ -34,4 +34,21 @@ class Reservation
         return $stmt->fetchColumn() === false;
     }
 
+    public function isdipsofermeture(string $arrivee, string $depart){
+        $sql = 'SELECT 1 FROM fermeture WHERE debut < :depart AND fin > :arrivee LIMIT 1';
+        $params = [
+            'arrivee' => $arrivee,
+            'depart' => $depart,
+        ];
+        $stmt = Base::ouvrir()->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->fetchColumn() === false;
+    }
+
+    public function verification(string $arrivee, string $depart, int $idbungalow, ?int $idexclude = null): bool
+    {
+        return $this->isdisponible($arrivee, $depart, $idbungalow, $idexclude) && $this->isdipsofermeture($arrivee, $depart);
+    }
+
 }
