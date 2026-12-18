@@ -32,7 +32,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 12h50 | 1 | Disponibilite(R2) | `c049107` | | Oubli de la verification de statut de reservation |
 | 10 | 18/12 15h15 | 2 | Acompte(R12) | `cc2c9bb` | test de -7j, +7j, +14j | |
 | 11 | 18/12 15h52 | 2 | Affichage du prix(R13) | `4b90193` | | |
-
+| 13 | 18/12 16h50 | 3 | Transaction | `a0c7fd5` | | |
+| 14 | 18/12 16h55 | 3 | Refactorisation | `188d3cc` | | | |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
