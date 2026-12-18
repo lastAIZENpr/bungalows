@@ -21,6 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 12h25 | 2 | Remise(R8) | `8ccc0fd` | test de -7j, +7j, +14j | La fonction retourne encore des string vu qu'il n'y a pas encore de fonction de calcul |
 | 3 | | | | | | |
 | 4 | 18/12 13h05 | 2 | Remise fidelity(R9) | `e9488a8` | test des 3 mails dans la base | |
+| 5 | 18/12 13h30 | 2 | Remise fidelity(R9) | `184d99a` | | oubli de la verification de statut |
+
 
 ## Relectures croisées
 
