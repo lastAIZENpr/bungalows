@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-
+use Bungalows\Reservation;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -51,7 +51,21 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+Flight::route('POST /devis', fn() => traiterdevis() );
 
+function traiterdevis():void
+{
+    $data = demande();
+    $resamodel = new Reservation();
+
+    $dispo = $resamodel->isdisponible($data['arrivee'], $data['depart'], $data['id_bungalow']);
+    if (!$dispo) {
+        Flight::json(['erreur' => 'Bungalow indisponible sur ces dates.'], 409);
+        return;
+    }
+
+    Flight::json(['disponible' => true, 'demande' => $data], 200);
+}
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
