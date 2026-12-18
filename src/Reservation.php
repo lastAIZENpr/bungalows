@@ -13,7 +13,7 @@ class Reservation
 
     public function isdisponible(string $arrivee, string $depart, int $idbungalow, ?int $idexclude = null): bool
     {
-        $sql = 'SELECT 1 FROM reservation WHERE arrivee < :depart AND depart > :arrivee AND id_bungalow = :id_bungalow';
+        $sql = 'SELECT 1 FROM reservation WHERE arrivee < :depart AND depart > :arrivee AND id_bungalow = :id_bungalow AND statut = "CONFIRMEE"';
 
         $params = [
             'id_bungalow' => $idbungalow,
