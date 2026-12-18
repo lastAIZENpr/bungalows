@@ -55,11 +55,15 @@ Flight::route('GET /', fn () => page());
 
 Flight::route('POST /devis', function () {
     $d = demande();
-    $erreurs = Validation::erreursDates($d['arrivee'], $d['depart'], jourDuFormulaire());
+    $jour = jourDuFormulaire();
+    $erreurs = Validation::erreursDates($d['arrivee'], $d['depart'], $jour);
+    if ($erreurs === []) {
+        $erreurs = Validation::erreursCapacite(Base::ouvrir(), $d);
+    }
     page([
         'saisie' => $d,
         'resultat' => $erreurs !== [] ? ['erreurs' => $erreurs] : null,
-        'message' => $erreurs !== [] ? null : ['type' => 'ok', 'texte' => 'Dates valides : la demande peut être contrôlée (suite au niveau 1).'],
+        'message' => $erreurs !== [] ? null : ['type' => 'ok', 'texte' => 'Demande valide (contrôle de disponibilité à venir).'],
     ]);
 });
 
