@@ -58,31 +58,37 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function () {
     $d = demande();
     $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
     $erreurs = Validation::erreursDates($d['arrivee'], $d['depart'], $jour);
     if ($erreurs === []) {
-        $erreurs = Validation::erreursCapacite(Base::ouvrir(), $d);
-    }
-    if ($erreurs === []) {
-        $erreurs = Validation::erreursDureeAdulte($d);
+        $erreurs = array_merge(
+            Validation::erreursCapacite($db, $d),
+            Validation::erreursDureeAdulte($d)
+        );
     }
     $resultat = null;
     if ($erreurs === []) {
         $nuits = Dates::nuits($d['arrivee'], $d['depart']);
-        $st = Base::ouvrir()->prepare('SELECT prix_base FROM bungalow WHERE id = ?');
-        $st->execute([$d['id_bungalow']]);
-        $prixBase = (int) $st->fetchColumn();
-        $resultat = [
-            'lignes' => [
-                ['Nuits', (string) count($nuits)],
-                ['Sous-total', Tarif::sousTotal($prixBase, $nuits)],
-            ],
-            'detail' => Tarif::detailNuits($prixBase, $nuits),
-        ];
+        $refus = Tarif::erreurSejourMinimal($nuits);
+        if ($refus !== null) {
+            $erreurs[] = $refus;
+        } else {
+            $st = $db->prepare('SELECT prix_base FROM bungalow WHERE id = ?');
+            $st->execute([$d['id_bungalow']]);
+            $prixBase = (int) $st->fetchColumn();
+            $resultat = [
+                'lignes' => [
+                    ['Nuits', (string) count($nuits)],
+                    ['Sous-total', Tarif::sousTotal($prixBase, $nuits)],
+                ],
+                'detail' => Tarif::detailNuits($prixBase, $nuits),
+            ];
+        }
     }
     page([
         'saisie' => $d,
         'resultat' => $erreurs !== [] ? ['erreurs' => $erreurs] : $resultat,
-        'message' => $resultat !== null ? ['type' => 'ok', 'texte' => 'Demande acceptable : séjour minimal, remises, taxe et acompte à venir.'] : null,
+        'message' => $resultat !== null ? ['type' => 'ok', 'texte' => 'Demande acceptable : remises, taxe et acompte à venir (personne B).'] : null,
     ]);
 });
 

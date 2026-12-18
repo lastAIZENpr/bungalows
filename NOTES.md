@@ -16,7 +16,7 @@
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 - `Validation` : contrôles de la demande — `erreursDates` (R1), `erreursCapacite` (R3), `erreursDureeAdulte` (R4).
-- `Tarif` : tarification des nuits — `saison` (R5 : coefficient 100/120/150 par nuit, comparaison en (mois, jour)), `prixNuit` (R6 : saison × week-end, arrondi entier), `detailNuits` et `sousTotal`.
+- `Tarif` : tarification des nuits — `saison` (R5 : coefficient 100/120/150 par nuit, comparaison en (mois, jour)), `prixNuit` (R6 : saison × week-end, arrondi entier), `detailNuits`, `sousTotal`, `nuitsMinimales` et `erreurSejourMinimal` (R7 : 5/3/1 nuits).
 
 ## Cas limites repérés (au moins 5)
 
@@ -29,6 +29,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 5 | R4 | 0 adulte avec plusieurs enfants | Refus « au moins un adulte » s'affiche avec les refus de capacité | `curl` avec adultes=0 et enfants=2 |
 | 6 | R5 | Haute saison 15/12 → 05/01 qui enjambe le 1er janvier | Comparaison en entier (mois×100 + jour), deux plages reliées par « ou » jamais « et » | Script PHP : 01/01 et 05/01 → 150, 06/01 → 100, 14/12 → 100, 15/12 → 150 |
 | 7 | R6 | Majoration week-end multiplicative (pas additive) avec la saison | `base × saison × we / 10000` en entiers, `intdiv(… + 5000, 10000)` | Vanille ven 16/07 : 324 000 = 180 000 × 150 × 120 / 10 000 |
+| 8 | R7 | Fenêtre « 24/12 → 01/01 » qui enjambe l'année ; une nuit du 02/01 n'y est plus | `mj >= 1224 || mj <= 101` ; scan de toutes les nuits | 31/12→03/01 : min 5 ; 02→04/01 : min 3 (haute saison, hors fenêtre) |
+| 9 | §2.4 | Cumul capacité + durée + adulte | `array_merge` des deux listes au lieu d'une sortie anticipée | `curl` 0 adulte, 10 enfants, 31 nuits : les 3 refus affichés |
 
 ## Table de décision de l'annulation
 

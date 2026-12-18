@@ -57,4 +57,37 @@ final class Tarif
         }
         return $total;
     }
+
+    /**
+     * R7 : minimum 5 nuits autour de Noël, sinon 3 nuits en haute saison,
+     * sinon 1 nuit.
+     */
+    public static function nuitsMinimales(array $nuits): int
+    {
+        $minimum = 1;
+        foreach ($nuits as $nuit) {
+            $mj = (int) substr($nuit, 5, 2) * 100 + (int) substr($nuit, 8, 2);
+            if ($mj >= 1224 || $mj <= 101) {
+                return 5;
+            }
+            if (self::saison($nuit) === 150) {
+                $minimum = 3;
+            }
+        }
+        return $minimum;
+    }
+
+    /** R7 : retourne le refus si la durée est inférieure au minimum exigé. */
+    public static function erreurSejourMinimal(array $nuits): ?string
+    {
+        $minimum = self::nuitsMinimales($nuits);
+        $nombre = count($nuits);
+        if ($nombre >= $minimum) {
+            return null;
+        }
+        $motif = $minimum === 5
+            ? 'une nuit tombe entre le 24/12 et le 01/01'
+            : 'une nuit est de haute saison';
+        return "Séjour trop court : $nombre nuit(s), $minimum nuits minimum ($motif).";
+    }
 }

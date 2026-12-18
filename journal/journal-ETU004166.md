@@ -14,7 +14,7 @@
 | 3   | 18/12 (12h05) | 1      | Durée maximale et adulte (R4) | `84ce1e6` | 31 nuits : refus ; 0 adulte : refus ; cumul des refus avec capacité | Utilisation de `Dates::nuits` pour compter les nuits |
 | 4   | 18/12 (13h21) | 2      | Saison de chaque nuit (R5) | `01bef76` | 19 cas de bornes (14/07, 15/07, 15/09, 16/09, 05/01, 06/01, 15/12…) : tous conformes | Comparaison en (mois, jour) : la haute saison 15/12→05/01 enjambe l'année |
 | 5   | 18/12 (14h12) | 2      | Prix d'une nuit et majoration week-end (R6) | `823951c` | Prix unitaires de l'énoncé (180 000 / 216 000 / 324 000) + sous-totaux des cas A, B, D, E, F, H : tous conformes | `intdiv(base×saison×we+5000, 10000)`, aucun float |
-| 6   |               |        |                           |                 |                                                                                                             |                                                                        |
+| 6   | 18/12 (14h12) | 2      | Séjour minimal (R7) et cumul des refus de validation (§2.4) | (à compléter) | 24→27/12 : refus 5 min ; 14→16/07 : refus 3 min ; 20→23/12 : accepté ; cumul capacité+durée+adulte affiché | Fenêtre 24/12→01/01 inter-années ; scan de toutes les nuits |
 
 ## Relectures croisées
 
