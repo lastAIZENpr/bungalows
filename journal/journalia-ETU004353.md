@@ -21,7 +21,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11h45 | Gemini, auto | Correction d'assignation par concatenation | gardee | | L'erreur 500 a ete regle | `4c0cf95` |
 | 2 | 14h24 | Gemini, auto | Creation de test | garde | | | |
-| 3 | | | | | | | |
+| 3 | 14h25 | Gemini, auto | Modification de ma fonction remiseapplicable | gardee | | Les meme donnees que dans le journal | `45920e1` |
 
 ## Bilan personnel (trois à cinq lignes)
 
