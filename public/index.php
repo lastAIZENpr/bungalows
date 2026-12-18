@@ -60,6 +60,9 @@ Flight::route('POST /devis', function () {
     if ($erreurs === []) {
         $erreurs = Validation::erreursCapacite(Base::ouvrir(), $d);
     }
+    if ($erreurs === []) {
+        $erreurs = Validation::erreursDureeAdulte($d);
+    }
     page([
         'saisie' => $d,
         'resultat' => $erreurs !== [] ? ['erreurs' => $erreurs] : null,

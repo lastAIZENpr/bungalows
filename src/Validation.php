@@ -57,4 +57,22 @@ final class Validation
         }
         return $erreurs;
     }
+
+    /**
+     * R4 : durée maximale (30 nuits) et au moins un adulte.
+     * À appeler seulement quand les dates sont valides.
+     * $d : la demande (arrivee, depart, adultes).
+     */
+    public static function erreursDureeAdulte(array $d): array
+    {
+        $erreurs = [];
+        $nuits = count(Dates::nuits($d['arrivee'], $d['depart']));
+        if ($nuits > 30) {
+            $erreurs[] = "Séjour de $nuits nuits : 30 nuits au maximum.";
+        }
+        if ($d['adultes'] < 1) {
+            $erreurs[] = "Il faut au moins un adulte.";
+        }
+        return $erreurs;
+    }
 }
