@@ -20,6 +20,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 12h05 | 1 | Disponibilite(R2) | `4c0cf95` | 1 date arrive avant une date arrive et 1 date depart entre les dates arrivee et depart, 1 date arrivee entre date arrivee et depart, 1 date arrivee apres date depart | faute dans la fonction, corrige |
 | 2 | 18/12 13h17 | 1 | Dsiponibilite(R2) | `7cbb30b` | date entre les dates de fermeture | |
 | 3 | | | | | | |
+| 2 | | | | | | |
+| 3 | 18/12 12h50 | 1 | Disponibilite(R2) | `c049107` | | Oubli de la verification de statut de reservation |
 
 ## Relectures croisées
 
