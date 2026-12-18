@@ -12,6 +12,8 @@
 | 2 | (12h05) | Devin, SWE-2 | Méthode `erreursCapacite` : capacité et bungalow inexistant (R3) | Gardée | Aucune | 6 cas via `curl` (capacité, bungalow 99, enfants négatifs) | (à compléter) |
 | 3 | (12h05) | Devin, SWE-2 | Méthode `erreursDureeAdulte` : durée maximale et adulte (R4) | Gardée | Aucune | 4 cas via `curl` (31 nuits, 0 adulte, cumul des refus) | (à compléter) |
 | 4 | (13h29) | Devin, SWE-2 | Méthode `Tarif::saison` : coefficient de saison d'une nuit (R5) | Gardée | Aucune | 19 cas de bornes via script PHP, 0 erreur | (à compléter) |
+| 5 | (14h12) | Devin, SWE-2 | Prix des nuits avec majoration week-end et séjour minimal (R6, R7) + correction du cumul des refus | Gardée | Aucune | 22 cas via script PHP + `curl` sur la route, 0 erreur | (à compléter) |
+| 6 | (16h11) | Devin, SWE-2 | Classe `Annulation` : pénalités par paliers, suppression logique, route `POST /annuler/@id` (R13) | Gardée | Signature corrigée : paramètre de route `int` → `string` + cast (TypeError 500 repéré au premier test) | 7 cas via `curl` (paliers 0/30/70 %, 3 refus, ligne conservée en base) | `4404a50` |
 
 ## Bilan personnel (trois à cinq lignes)
 
