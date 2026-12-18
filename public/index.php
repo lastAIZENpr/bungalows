@@ -60,13 +60,14 @@ function traiterdevis():void
     $resamodel = new Reservation();
     $remisemodel = new Remise();
     $remise = $remisemodel->remise($data['depart'], $data['arrivee']);
+    $fidelity = $remisemodel->fidelityremise($data['email']);
     $dispo = $resamodel->isdisponible($data['arrivee'], $data['depart'], $data['id_bungalow']);
     if (!$dispo) {
         Flight::json(['erreur' => 'Bungalow indisponible sur ces dates.'], 409);
         return;
     }
 
-    Flight::json(['disponible' => true, 'demande' => $data, 'remise'=>$remise], 200);
+    Flight::json(['disponible' => true, 'demande' => $data, 'remise'=>$remise, 'fidelity'=>$fidelity], 200);
 }
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus

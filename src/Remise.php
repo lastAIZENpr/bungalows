@@ -15,4 +15,21 @@ class Remise
         }
         return 'remise 0%';
     }
+
+    public function fidelityremise(string $email): string{
+        $terme = trim((string) $email);
+        $termeEchappe = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $terme);
+        $stmt = Base::ouvrir()->prepare('SELECT COUNT(*) FROM reservation WHERE email LIKE :email');
+        $stmt->execute(['email' => "%$termeEchappe%"]);
+        $count = (int) $stmt->fetchColumn();
+
+        if($count >= 5){
+            return 'remise fidélité 8%';
+        }
+
+        if($count >= 2){
+            return 'remise 5%';
+        }
+        return 'remise fidélité 0%';
+    }
 }
