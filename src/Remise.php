@@ -16,11 +16,24 @@ class Remise
         return 'remise 0%';
     }
 
-    public function fidelityremise(string $email): string{
-        $terme = trim((string) $email);
-        $termeEchappe = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $terme);
-        $stmt = Base::ouvrir()->prepare('SELECT COUNT(*) FROM reservation WHERE email LIKE :email AND statut = "confirmée"');
-        $stmt->execute(['email' => "%$termeEchappe%"]);
+    public function fidelityremise(string $email, string $arrivee, string $depart, string $jour): string
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $moisJour = substr($nuit, 5);
+            if (($moisJour >= '07-15' && $moisJour <= '09-15')
+                || $moisJour >= '12-15'
+                || $moisJour <= '01-05') {
+                return 'remise fidélité 0%';
+            }
+        }
+
+        $stmt = Base::ouvrir()->prepare(
+            "SELECT COUNT(*) FROM reservation
+             WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+               AND statut = 'CONFIRMEE'
+               AND depart <= :jour"
+        );
+        $stmt->execute(['email' => $email, 'jour' => $jour]);
         $count = (int) $stmt->fetchColumn();
 
         if($count >= 5){

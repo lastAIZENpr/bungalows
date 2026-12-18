@@ -60,7 +60,12 @@ function traiterdevis():void
     $resamodel = new Reservation();
     $remisemodel = new Remise();
     $remise = $remisemodel->remise($data['depart'], $data['arrivee']);
-    $fidelity = $remisemodel->fidelityremise($data['email']);
+    $fidelity = $remisemodel->fidelityremise(
+        $data['email'],
+        $data['arrivee'],
+        $data['depart'],
+        jourDuFormulaire()
+    );
     $dispo = $resamodel->isdisponible($data['arrivee'], $data['depart'], $data['id_bungalow']);
     if (!$dispo) {
         Flight::json(['erreur' => 'Bungalow indisponible sur ces dates.'], 409);

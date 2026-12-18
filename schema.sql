@@ -39,30 +39,6 @@ CREATE TABLE reservation (
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
 
-CREATE TABLE type_saison (
-                             id INTEGER PRIMARY KEY AUTOINCREMENT,
-                             nom TEXT NOT NULL UNIQUE CHECK (nom IN ('haute', 'moyenne', 'basse')),
-                             tarification INTEGER NOT NULL CHECK (tarification > 0) -- en % (ex. 150, 120, 100)
-);
-
-CREATE TABLE saison (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        id_type_saison INTEGER NOT NULL REFERENCES type_saison(id),
-                        debut TEXT NOT NULL CHECK (
-                            debut GLOB '[0-9][0-9]-[0-9][0-9]'
-                                AND substr(debut, 1, 2) BETWEEN '01' AND '12'
-                                AND substr(debut, 4, 2) BETWEEN '01' AND '31'
-                            ),
-                        fin TEXT NOT NULL CHECK (
-                            fin GLOB '[0-9][0-9]-[0-9][0-9]'
-                                AND substr(fin, 1, 2) BETWEEN '01' AND '12'
-                                AND substr(fin, 4, 2) BETWEEN '01' AND '31'
-                            ),
-                        CHECK (debut <= fin)
-);
-
-
-CREATE INDEX idx_saison_type ON saison(id_type_saison);
 
 
 
