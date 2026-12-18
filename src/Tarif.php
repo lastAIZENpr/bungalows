@@ -23,4 +23,38 @@ final class Tarif
         }
         return 100;
     }
+
+    /** R6 : les nuits du vendredi et du samedi sont majorées de 20 %. */
+    public static function estWeekend(string $nuit): bool
+    {
+        $jour = (int) Dates::lire($nuit)->format('N');
+        return $jour === 5 || $jour === 6;
+    }
+
+    /** R6 : prix d'une nuit, saison et week-end multipliés, arrondi à l'ariary. */
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $weekend = self::estWeekend($nuit) ? 120 : 100;
+        return intdiv($prixBase * self::saison($nuit) * $weekend + 5000, 10000);
+    }
+
+    /** Détail nuit par nuit pour l'affichage : [[nuit, prix], ...]. */
+    public static function detailNuits(int $prixBase, array $nuits): array
+    {
+        $detail = [];
+        foreach ($nuits as $nuit) {
+            $detail[] = [$nuit, self::prixNuit($prixBase, $nuit)];
+        }
+        return $detail;
+    }
+
+    /** Sous-total des nuits, avant remises. */
+    public static function sousTotal(int $prixBase, array $nuits): int
+    {
+        $total = 0;
+        foreach ($nuits as $nuit) {
+            $total += self::prixNuit($prixBase, $nuit);
+        }
+        return $total;
+    }
 }

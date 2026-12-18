@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Tarif;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -63,10 +65,24 @@ Flight::route('POST /devis', function () {
     if ($erreurs === []) {
         $erreurs = Validation::erreursDureeAdulte($d);
     }
+    $resultat = null;
+    if ($erreurs === []) {
+        $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+        $st = Base::ouvrir()->prepare('SELECT prix_base FROM bungalow WHERE id = ?');
+        $st->execute([$d['id_bungalow']]);
+        $prixBase = (int) $st->fetchColumn();
+        $resultat = [
+            'lignes' => [
+                ['Nuits', (string) count($nuits)],
+                ['Sous-total', Tarif::sousTotal($prixBase, $nuits)],
+            ],
+            'detail' => Tarif::detailNuits($prixBase, $nuits),
+        ];
+    }
     page([
         'saisie' => $d,
-        'resultat' => $erreurs !== [] ? ['erreurs' => $erreurs] : null,
-        'message' => $erreurs !== [] ? null : ['type' => 'ok', 'texte' => 'Demande valide (contrôle de disponibilité à venir).'],
+        'resultat' => $erreurs !== [] ? ['erreurs' => $erreurs] : $resultat,
+        'message' => $resultat !== null ? ['type' => 'ok', 'texte' => 'Demande acceptable : séjour minimal, remises, taxe et acompte à venir.'] : null,
     ]);
 });
 

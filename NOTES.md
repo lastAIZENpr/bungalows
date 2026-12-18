@@ -16,7 +16,7 @@
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 - `Validation` : contrôles de la demande — `erreursDates` (R1), `erreursCapacite` (R3), `erreursDureeAdulte` (R4).
-- `Tarif` : tarification des nuits — `saison` (R5 : coefficient 100/120/150 par nuit, comparaison en (mois, jour)).
+- `Tarif` : tarification des nuits — `saison` (R5 : coefficient 100/120/150 par nuit, comparaison en (mois, jour)), `prixNuit` (R6 : saison × week-end, arrondi entier), `detailNuits` et `sousTotal`.
 
 ## Cas limites repérés (au moins 5)
 
@@ -28,6 +28,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 4 | R4 | 31 nuits de séjour | Refus « 30 nuits au maximum » | `curl` avec arrivee=2027-02-01 et depart=2027-03-04 |
 | 5 | R4 | 0 adulte avec plusieurs enfants | Refus « au moins un adulte » s'affiche avec les refus de capacité | `curl` avec adultes=0 et enfants=2 |
 | 6 | R5 | Haute saison 15/12 → 05/01 qui enjambe le 1er janvier | Comparaison en entier (mois×100 + jour), deux plages reliées par « ou » jamais « et » | Script PHP : 01/01 et 05/01 → 150, 06/01 → 100, 14/12 → 100, 15/12 → 150 |
+| 7 | R6 | Majoration week-end multiplicative (pas additive) avec la saison | `base × saison × we / 10000` en entiers, `intdiv(… + 5000, 10000)` | Vanille ven 16/07 : 324 000 = 180 000 × 150 × 120 / 10 000 |
 
 ## Table de décision de l'annulation
 
