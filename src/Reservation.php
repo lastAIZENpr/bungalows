@@ -34,9 +34,11 @@ class Reservation
         return $stmt->fetchColumn() === false;
     }
 
-    public function isdipsofermeture(string $arrivee, string $depart){
-        $sql = 'SELECT 1 FROM fermeture WHERE debut < :depart AND fin > :arrivee LIMIT 1';
+    public function isdipsofermeture(string $arrivee, string $depart, int $idbungalow): bool
+    {
+        $sql = 'SELECT 1 FROM fermeture WHERE id_bungalow = :id_bungalow AND debut < :depart AND fin > :arrivee LIMIT 1';
         $params = [
+            'id_bungalow' => $idbungalow,
             'arrivee' => $arrivee,
             'depart' => $depart,
         ];
@@ -48,7 +50,8 @@ class Reservation
 
     public function verification(string $arrivee, string $depart, int $idbungalow, ?int $idexclude = null): bool
     {
-        return $this->isdisponible($arrivee, $depart, $idbungalow, $idexclude) && $this->isdipsofermeture($arrivee, $depart);
+        return $this->isdisponible($arrivee, $depart, $idbungalow, $idexclude)
+            && $this->isdipsofermeture($arrivee, $depart, $idbungalow);
     }
 
 }
