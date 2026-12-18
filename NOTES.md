@@ -17,6 +17,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 - `Validation` : contrôles de la demande — `erreursDates` (R1), `erreursCapacite` (R3), `erreursDureeAdulte` (R4).
 - `Tarif` : tarification des nuits — `saison` (R5 : coefficient 100/120/150 par nuit, comparaison en (mois, jour)), `prixNuit` (R6 : saison × week-end, arrondi entier), `detailNuits`, `sousTotal`, `nuitsMinimales` et `erreurSejourMinimal` (R7 : 5/3/1 nuits).
+- `Annulation` : annulation d'une réservation — calcul du taux et de la pénalité (R13), remboursement et reste dû, refus des annulations invalides et mise à jour logique de la réservation.
 
 ## Cas limites repérés (au moins 5)
 
@@ -31,12 +32,18 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 7 | R6 | Majoration week-end multiplicative (pas additive) avec la saison | `base × saison × we / 10000` en entiers, `intdiv(… + 5000, 10000)` | Vanille ven 16/07 : 324 000 = 180 000 × 150 × 120 / 10 000 |
 | 8 | R7 | Fenêtre « 24/12 → 01/01 » qui enjambe l'année ; une nuit du 02/01 n'y est plus | `mj >= 1224 || mj <= 101` ; scan de toutes les nuits | 31/12→03/01 : min 5 ; 02→04/01 : min 3 (haute saison, hors fenêtre) |
 | 9 | §2.4 | Cumul capacité + durée + adulte | `array_merge` des deux listes au lieu d'une sortie anticipée | `curl` 0 adulte, 10 enfants, 31 nuits : les 3 refus affichés |
+| 10 | R13 | Reste dû quand la pénalité dépasse le montant versé | `max(0, pénalité − versé)` affiché sans colonne de stockage | Annulation simulée à 5 jours : pénalité 70 %, reste dû affiché, réservation conservée `ANNULEE` |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 ou plus (28 ou plus) | 0 % | 0 % |
+| 7 à 13 (14 à 27) | 30 % | 30 % |
+| 2 à 6 (4 à 13) | 70 % | 70 % |
+| 0 ou 1 (0 à 3), ou arrivée dépassée | 100 % | 100 % |
+
+`pénalité = arrondi(net × taux / 100)` ; `remboursement = max(0, versé − pénalité)` ; `reste dû = max(0, pénalité − versé)` (affiché, non stocké).
 
 ## Réponses aux questions
 
