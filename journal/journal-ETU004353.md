@@ -20,6 +20,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 12h05 | 1 | Disponibilite(R2) | `4c0cf95` | 1 date arrive avant une date arrive et 1 date depart entre les dates arrivee et depart, 1 date arrivee entre date arrivee et depart, 1 date arrivee apres date depart | faute dans la fonction, corrige |
 | 2 | 18/12 12h25 | 2 | Remise(R8) | `8ccc0fd` | test de -7j, +7j, +14j | La fonction retourne encore des string vu qu'il n'y a pas encore de fonction de calcul |
 | 3 | | | | | | |
+| 4 | 18/12 13h05 | 2 | Remise fidelity(R9) | `e9488a8` | test des 3 mails dans la base | |
 
 ## Relectures croisées
 
