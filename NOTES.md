@@ -17,7 +17,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 - `Validation` : contrôles de la demande — `erreursDates` (R1), `erreursCapacite` (R3), `erreursDureeAdulte` (R4).
 - `Tarif` : tarification des nuits — `saison` (R5 : coefficient 100/120/150 par nuit, comparaison en (mois, jour)), `prixNuit` (R6 : saison × week-end, arrondi entier), `detailNuits`, `sousTotal`, `nuitsMinimales` et `erreurSejourMinimal` (R7 : 5/3/1 nuits).
-- `Annulation` : annulation d'une réservation — calcul du taux et de la pénalité (R13), remboursement et reste dû, refus des annulations invalides et mise à jour logique de la réservation.
+- `Annulation` : annulation d'une réservation — calcul du taux (R13/R14 : paliers doublés selon la haute saison de la nuit d'arrivée) et de la pénalité, remboursement et reste dû, refus des annulations invalides et mise à jour logique.
 
 ## Cas limites repérés (au moins 5)
 
@@ -33,6 +33,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 8 | R7 | Fenêtre « 24/12 → 01/01 » qui enjambe l'année ; une nuit du 02/01 n'y est plus | `mj >= 1224 || mj <= 101` ; scan de toutes les nuits | 31/12→03/01 : min 5 ; 02→04/01 : min 3 (haute saison, hors fenêtre) |
 | 9 | §2.4 | Cumul capacité + durée + adulte | `array_merge` des deux listes au lieu d'une sortie anticipée | `curl` 0 adulte, 10 enfants, 31 nuits : les 3 refus affichés |
 | 10 | R13 | Reste dû quand la pénalité dépasse le montant versé | `max(0, pénalité − versé)` affiché sans colonne de stockage | Annulation simulée à 5 jours : pénalité 70 %, reste dû affiché, réservation conservée `ANNULEE` |
+| 11 | R14 | Seule la nuit d'arrivée décide du doublement des seuils | Tester `Tarif::saison(arrivee)` plutôt que toutes les nuits du séjour | Arrivée 14/07 vs 15/07, annulation 13 jours avant : 30 % vs 70 % |
 
 ## Table de décision de l'annulation
 
@@ -44,6 +45,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 0 ou 1 (0 à 3), ou arrivée dépassée | 100 % | 100 % |
 
 `pénalité = arrondi(net × taux / 100)` ; `remboursement = max(0, versé − pénalité)` ; `reste dû = max(0, pénalité − versé)` (affiché, non stocké).
+En R14, les seuils 14/7/2 sont doublés uniquement si la nuit d'arrivée est en haute saison.
 
 ## Réponses aux questions
 

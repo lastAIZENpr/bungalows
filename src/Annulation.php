@@ -5,22 +5,22 @@ namespace Bungalows;
 
 use PDO;
 
-/** Annulation des réservations : pénalités par paliers (R13). */
+/** Annulation des réservations : pénalités par paliers et seuils haute saison (R13/R14). */
 final class Annulation
 {
     /**
-     * R13 : taux de pénalité selon les jours avant l'arrivée.
-     * ≥14 → 0 %, 7-13 → 30 %, 2-6 → 70 %, 0-1 ou arrivée dépassée → 100 %.
+     * R13/R14 : les seuils sont doublés si la nuit d'arrivée est de haute saison.
      */
-    public static function tauxPenalite(int $joursAvant): int
+    public static function tauxPenalite(int $joursAvant, bool $hauteSaison): int
     {
-        if ($joursAvant >= 14) {
+        $facteur = $hauteSaison ? 2 : 1;
+        if ($joursAvant >= 14 * $facteur) {
             return 0;
         }
-        if ($joursAvant >= 7) {
+        if ($joursAvant >= 7 * $facteur) {
             return 30;
         }
-        if ($joursAvant >= 2) {
+        if ($joursAvant >= 2 * $facteur) {
             return 70;
         }
         return 100;
@@ -52,7 +52,8 @@ final class Annulation
         }
 
         $jours = Dates::ecartJours($jour, $r['arrivee']);
-        $taux = self::tauxPenalite($jours);
+        $hauteSaison = Tarif::saison($r['arrivee']) === 150;
+        $taux = self::tauxPenalite($jours, $hauteSaison);
         $penalite = self::penalite((int) $r['net'], $taux);
         $verse = (int) $r['verse'];
         $remboursement = max(0, $verse - $penalite);
