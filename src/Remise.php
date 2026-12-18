@@ -19,7 +19,7 @@ class Remise
     public function fidelityremise(string $email): string{
         $terme = trim((string) $email);
         $termeEchappe = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $terme);
-        $stmt = Base::ouvrir()->prepare('SELECT COUNT(*) FROM reservation WHERE email LIKE :email');
+        $stmt = Base::ouvrir()->prepare('SELECT COUNT(*) FROM reservation WHERE email LIKE :email AND statut = "confirmée"');
         $stmt->execute(['email' => "%$termeEchappe%"]);
         $count = (int) $stmt->fetchColumn();
 
