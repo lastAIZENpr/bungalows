@@ -9,6 +9,8 @@ use Bungalows\Calcul;
 use Bungalows\Dates;
 use Bungalows\Reservation;
 use Bungalows\Remise;
+use Bungalows\Validation;
+
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -227,8 +229,24 @@ function traiterdevis(): void
         'message' => ['type' => 'ok', 'texte' => 'Le devis est calculé et le bungalow est disponible.'],
     ]);
 }
+Flight::route('POST /devis', function () {
+    $d = demande();
+    $jour = jourDuFormulaire();
+    $erreurs = Validation::erreursDates($d['arrivee'], $d['depart'], $jour);
+    if ($erreurs === []) {
+        $erreurs = Validation::erreursCapacite(Base::ouvrir(), $d);
+    }
+    if ($erreurs === []) {
+        $erreurs = Validation::erreursDureeAdulte($d);
+    }
+    page([
+        'saisie' => $d,
+        'resultat' => $erreurs !== [] ? ['erreurs' => $erreurs] : null,
+        'message' => $erreurs !== [] ? null : ['type' => 'ok', 'texte' => 'Demande valide (contrôle de disponibilité à venir).'],
+    ]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
