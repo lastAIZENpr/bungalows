@@ -30,6 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | | | | | | |
 | 2 | | | | | | |
 | 3 | 18/12 12h50 | 1 | Disponibilite(R2) | `c049107` | | Oubli de la verification de statut de reservation |
+| 10 | 18/12 15h15 | 2 | Acompte(R12) | `cc2c9bb` | test de -7j, +7j, +14j | |
 
 ## Relectures croisées
 
