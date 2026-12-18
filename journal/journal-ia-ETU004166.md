@@ -2,13 +2,15 @@
 
 **Nom et prénom :** RALALARISON Tiavina Kevin Mariano
 **Numéro étudiant :** ETU004166
-**Binôme avec :** (nom du binôme) (ETU....)
+**Binôme avec :** MAMISON Sanda Ny Ony (ETU004353)
 
 ## Journal
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | (heure) | Devin, SWE-2 | Classe `Validation` et route `POST /devis` pour les règles de dates (R1) | Gardée | Aucune | 8 cas de dates via `curl` (30 février, `2027-2-5`, départ = arrivée, arrivée passée) | (à compléter) |
+| 2 | (heure) | Devin, SWE-2 | Méthode `erreursCapacite` : capacité et bungalow inexistant (R3) | Gardée | Aucune | 6 cas via `curl` (capacité, bungalow 99, enfants négatifs) | (à compléter) |
+| 3 | (heure) | Devin, SWE-2 | Méthode `erreursDureeAdulte` : durée maximale et adulte (R4) | Gardée | Aucune | 4 cas via `curl` (31 nuits, 0 adulte, cumul des refus) | (à compléter) |
 
 ## Bilan personnel (trois à cinq lignes)
 
