@@ -22,6 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | | | | | | |
 | 4 | 18/12 13h05 | 2 | Remise fidelity(R9) | `e9488a8` | test des 3 mails dans la base | |
 | 5 | 18/12 13h30 | 2 | Remise fidelity(R9) | `184d99a` | | oubli de la verification de statut |
+| 6 | 18/12 14h10 | 2 | Remise fidelity(R9)| `a265e45` | test de reservation en date de haute saison | |
 
 
 ## Relectures croisées
