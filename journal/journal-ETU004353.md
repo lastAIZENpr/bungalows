@@ -25,7 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 14h10 | 2 | Remise fidelity(R9)| `a265e45` | test de reservation en date de haute saison | |
 | 7 | 18/12 14h18 | 2 | Remise accumule(R10) | `45920e1` | faly@exemple.mg, B3/ séjour éligible à 15 %/ remise 15% (pas de cumul avec 8 %) | |
 | 8 | 18/12 14h33 | 2 | Calcul des arrondis(R10) | `2561048` | Calcul sur calculatrice | |
-
+| 9 | 18/12 14h42 | 2 | Taxe de sejour(R11) | `de988b4` | Verification sur les donnees existantes puis entrer de nouvelles donnees | Les donnees dans la base prend deja en compte les taxes |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
