@@ -7,13 +7,15 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
 | 2 | | |
 | 3 | | |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+
+- `Validation` : contrôles de la demande (dates R1 ; capacité et durée R3, R4 à venir).
 
 ## Cas limites repérés (au moins 5)
 
