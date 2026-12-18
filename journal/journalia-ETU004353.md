@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** MAMISON Sanda Ny Ony
+**Numéro étudiant :** ETU4353
+**Binôme avec :** RALAIARISON Tiavina Kevin Mariano (ETU4166)
 
 ## Règle
 
@@ -19,9 +19,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 11h45| Gemini, auto | Correction d'assignation par concatenation | gardee | | L'erreur 500 a ete regle | `4c0cf95` |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h45 | Gemini, auto | Correction d'assignation par concatenation | gardee | | L'erreur 500 a ete regle | `4c0cf95` |
+| 2 | 14h24 | Gemini, auto | Creation de test | garde | | | |
+| 3 | 14h25 | Gemini, auto | Modification de ma fonction remiseapplicable | gardee | | Les meme donnees que dans le journal | `45920e1` |
+| 4 | 14h33 | Copilot, fusion | Calcul des arrondis | gardee | | Calcul sur calculatrice | `2561048` |
 
 ## Bilan personnel (trois à cinq lignes)
 
