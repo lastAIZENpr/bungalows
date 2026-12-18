@@ -20,9 +20,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 12h05 | 1 | Disponibilite(R2) | `4c0cf95` | 1 date arrive avant une date arrive et 1 date depart entre les dates arrivee et depart, 1 date arrivee entre date arrivee et depart, 1 date arrivee apres date depart | faute dans la fonction, corrige |
 | 2 | 18/12 12h25 | 2 | Remise(R8) | `8ccc0fd` | test de -7j, +7j, +14j | La fonction retourne encore des string vu qu'il n'y a pas encore de fonction de calcul |
 | 3 | | | | | | |
-| 4 | 18/12 13h05 | 2 | Remise fidelity(R9) | `e9488a8` | test des 3 mails dans la base | |
+| 4 | 18/12 13h05 | 2 | Remise fidelity(R9) | `e9488a8` | test des 3 mails dans la base | ca retourne des strings |
 | 5 | 18/12 13h30 | 2 | Remise fidelity(R9) | `184d99a` | | oubli de la verification de statut |
 | 6 | 18/12 14h10 | 2 | Remise fidelity(R9)| `a265e45` | test de reservation en date de haute saison | |
+| 7 | 18/12 14h18 | 2 | Remise accumule(R10) | `45920e1` | faly@exemple.mg, B3/ séjour éligible à 15 %/ remise 15% (pas de cumul avec 8 %) | |
 
 
 ## Relectures croisées
