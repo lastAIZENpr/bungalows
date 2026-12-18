@@ -17,3 +17,21 @@ INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adulte
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-02-16', '2026-02-19', 3, 1, 'CONFIRMEE', 712500, 18000, 214000, '2026-01-10'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-05-11', '2026-05-14', 4, 0, 'CONFIRMEE', 855000, 24000, 257000, '2026-04-01'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-09-07', '2026-09-10', 4, 2, 'CONFIRMEE', 1125000, 24000, 338000, '2026-08-01');
+
+
+-- 1. Types de saison (uniquement haute et moyenne)
+INSERT INTO type_saison (nom, tarification) VALUES
+                                                ('haute',   150),
+                                                ('moyenne', 120);
+
+-- 2. Plages MM-DD (découpées pour respecter CHECK (debut <= fin))
+INSERT INTO saison (id_type_saison, debut, fin)
+SELECT id, '07-15', '09-15' FROM type_saison WHERE nom = 'haute'
+UNION ALL
+SELECT id, '12-15', '12-31' FROM type_saison WHERE nom = 'haute'
+UNION ALL
+SELECT id, '01-01', '01-05' FROM type_saison WHERE nom = 'haute'
+UNION ALL
+SELECT id, '05-01', '07-14' FROM type_saison WHERE nom = 'moyenne'
+UNION ALL
+SELECT id, '09-16', '11-30' FROM type_saison WHERE nom = 'moyenne';
