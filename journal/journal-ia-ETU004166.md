@@ -14,6 +14,7 @@
 | 4 | (13h29) | Devin, SWE-2 | Méthode `Tarif::saison` : coefficient de saison d'une nuit (R5) | Gardée | Aucune | 19 cas de bornes via script PHP, 0 erreur | (à compléter) |
 | 5 | (14h12) | Devin, SWE-2 | Prix des nuits avec majoration week-end et séjour minimal (R6, R7) + correction du cumul des refus | Gardée | Aucune | 22 cas via script PHP + `curl` sur la route, 0 erreur | (à compléter) |
 | 6 | (16h11) | Devin, SWE-2 | Classe `Annulation` : pénalités par paliers, suppression logique, route `POST /annuler/@id` (R13) | Gardée | Signature corrigée : paramètre de route `int` → `string` + cast (TypeError 500 repéré au premier test) | 7 cas via `curl` (paliers 0/30/70 %, 3 refus, ligne conservée en base) | `4404a50` |
+| 7 | (16h30) | Devin, SWE-2 | Doublement des seuils d'annulation selon la saison de la nuit d'arrivée (R14) | Gardée | Aucune | Arrivée 14/07 vs 15/07 à 13 jours : 30 % vs 70 % ; seuils 28/14/4 jours vérifiés | `d9c7c7b` |
 
 ## Bilan personnel (trois à cinq lignes)
 
