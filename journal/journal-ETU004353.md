@@ -26,6 +26,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 7 | 18/12 14h18 | 2 | Remise accumule(R10) | `45920e1` | faly@exemple.mg, B3/ séjour éligible à 15 %/ remise 15% (pas de cumul avec 8 %) | |
 | 8 | 18/12 14h33 | 2 | Calcul des arrondis(R10) | `2561048` | Calcul sur calculatrice | |
 | 9 | 18/12 14h42 | 2 | Taxe de sejour(R11) | `de988b4` | Verification sur les donnees existantes puis entrer de nouvelles donnees | Les donnees dans la base prend deja en compte les taxes |
+| 2 | 18/12 13h17 | 1 | Dsiponibilite(R2) | `7cbb30b` | date entre les dates de fermeture | |
+| 3 | | | | | | |
+| 2 | | | | | | |
+| 3 | 18/12 12h50 | 1 | Disponibilite(R2) | `c049107` | | Oubli de la verification de statut de reservation |
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
@@ -40,6 +45,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | `f344f6d` |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
